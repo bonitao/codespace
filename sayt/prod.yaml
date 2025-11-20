@@ -1,0 +1,5 @@
+server:
+  port: 9000 # Overrides base
+features:
+  - "logging"
+  - "metrics" # Replaces list
