@@ -1,0 +1,11 @@
+# Interpolation demo
+name: "MyApp running in ${CONFIG_DIR}"
+env_test: "${MY_ENV:-default_env_value}"
+
+# Composition
+include: "base.yaml"
+override: "prod.yaml"
+
+# Concrete values here (stronger than include, weaker than override)
+database:
+  type: "sqlite" # Overrides base, but might be overridden by prod (if prod had it)
