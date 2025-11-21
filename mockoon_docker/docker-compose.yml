@@ -1,0 +1,28 @@
+services:
+  mockoon:
+    image: mockoon/cli:latest
+    command: ["-d", "data", "-p", "3000"]
+    volumes:
+      - ./environment.json:/data
+    ports:
+      - "3000:3000"
+
+  server:
+    image: alpine:latest
+    # Use standard nc from busybox (alpine default) or install one.
+    # -l -p is standard.
+    command: sh -c "while true; do nc -l -p 3001 >> /output.txt; done"
+    healthcheck:
+      test: ["CMD-SHELL", "grep success /output.txt || exit 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+    ports:
+      - "3001:3001"
+
+  trigger:
+    image: curlimages/curl:latest
+    command: sh -c "sleep 5; curl -v http://mockoon:3000/trigger"
+    depends_on:
+      - mockoon
+      - server

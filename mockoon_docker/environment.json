@@ -1,0 +1,72 @@
+{
+  "uuid": "0d438b2f-3878-47e8-a226-2423c31006c6",
+  "lastMigration": 33,
+  "name": "Demo",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "routes": [
+    {
+      "uuid": "3d5d3f9e-2547-48a4-bc45-812e8e055a30",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "trigger",
+      "responses": [
+        {
+          "uuid": "74263913-1469-4462-9d27-1017858b010d",
+          "body": "{}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "filePath": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "callbacks": [
+            {
+              "uuid": "77785e00-769e-4f6b-bfcf-9079711b9752",
+              "latency": 0
+            }
+          ]
+        }
+      ],
+      "enabled": true,
+      "responseMode": null,
+      "type": "http"
+    }
+  ],
+  "callbacks": [
+    {
+      "uuid": "77785e00-769e-4f6b-bfcf-9079711b9752",
+      "name": "My callback",
+      "uri": "http://server:3001/callback",
+      "method": "POST",
+      "body": "success",
+      "headers": [],
+      "bodyType": "INLINE",
+      "filePath": "",
+      "databucketID": "",
+      "sendFileAsBody": false
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "https": false,
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  }
+}
