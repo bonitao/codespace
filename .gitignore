@@ -1,0 +1,6 @@
+.tools/
+zig-linux-x86_64-0.13.0.tar.xz
+zigsay/.zig-cache/
+zigsay/zig-out/
+zigsay/src/scripts_bundle/
+zigsay/src/embedded_scripts.zig
