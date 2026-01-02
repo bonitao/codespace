@@ -1,0 +1,13 @@
+CREATE TABLE "user" (
+  "id" VARCHAR PRIMARY KEY,
+  "name" VARCHAR NOT NULL,
+  "partner" BOOLEAN NOT NULL
+);
+
+CREATE TABLE "message" (
+  "id" VARCHAR PRIMARY KEY,
+  "senderID" VARCHAR NOT NULL,
+  "mediumID" VARCHAR NOT NULL,
+  "body" VARCHAR NOT NULL,
+  "timestamp" BIGINT NOT NULL
+);
