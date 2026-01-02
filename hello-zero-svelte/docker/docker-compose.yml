@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # The upstream Postgres database.
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: zstart
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - '5432:5432'
+    command: postgres -c wal_level=logical
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U user -d zstart']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - zero-pg-data:/var/lib/postgresql/data
+
+  # The Zero cache server.
+  zero-cache:
+    # Use the same version as the client library @rocicorp/zero
+    image: rocicorp/zero:0.25.6
+    environment:
+      # The URL of the upstream Postgres database.
+      ZERO_UPSTREAM_DB: postgresql://user:password@db:5432/zstart
+      # The secret used to sign and verify JWTs.
+      ZERO_AUTH_SECRET: secretkey
+      # The ID of the Zero Replica.
+      ZERO_REPLICA_ID: zstart_replica
+      # The log level.
+      ZERO_LOG_LEVEL: info
+      # Allow anyone to connect to the Zero cache.
+      # In a real app you would want to restrict this.
+      ZERO_ALLOW_RESET: true
+      # Auto-reset the replica if the schema changes.
+      ZERO_AUTO_RESET: true
+      # Admin password for Zero Cache
+      ZERO_ADMIN_PASSWORD: password
+      # CVR Directory
+      ZERO_CVR_DIR: /opt/zero/data
+      # Change Stream Replication Directory
+      ZERO_CHANGE_STREAM_BACKUP_DIR: /opt/zero/data/change-stream
+      # Replication Directory
+      ZERO_REPLICA_FILE: /opt/zero/data/zstart_replica.db
+    ports:
+      - '4848:4848'
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - zero-cache-data:/opt/zero/data
+
+volumes:
+  zero-pg-data:
+  zero-cache-data:
