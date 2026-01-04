@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>OmniShell</title>
+        <script>
+            import '../components/shell/MicButton';
+            import '../components/shell/OmniText';
+            import '../components/shell/VisualEye';
+        </script>
+	</head>
+	<body class="bg-base-100 text-base-content min-h-screen flex flex-col">
+        <header class="navbar bg-base-300 shadow-lg">
+            <div class="flex-1">
+                <a class="btn btn-ghost text-xl">OmniShell</a>
+            </div>
+            <div class="flex-none gap-2">
+                <visual-eye></visual-eye>
+                <mic-button></mic-button>
+            </div>
+        </header>
+
+        <main class="flex-grow p-4">
+		    <slot />
+        </main>
+
+        <footer class="footer p-4 bg-base-300 text-base-content footer-center">
+            <div class="w-full max-w-md">
+                <omni-text></omni-text>
+            </div>
+        </footer>
+	</body>
+</html>
