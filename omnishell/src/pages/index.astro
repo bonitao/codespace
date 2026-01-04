@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ReactApp from '../components/ReactApp/index.tsx';
+import SvelteApp from '../components/SvelteApp/index.svelte';
+---
+
+<Layout>
+	<div class="hero min-h-screen bg-base-200">
+		<div class="hero-content text-center flex-col">
+		  <div class="max-w-md">
+			<h1 class="text-5xl font-bold">OmniShell</h1>
+			<p class="py-6">
+			  Better than Native. Local-first.
+			</p>
+		  </div>
+
+          <div class="flex flex-wrap justify-center gap-4">
+              <ReactApp client:only="react" />
+              <SvelteApp client:only="svelte" />
+          </div>
+		</div>
+	</div>
+</Layout>
